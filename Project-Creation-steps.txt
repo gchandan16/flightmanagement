@@ -1,0 +1,37 @@
+Create API Folder
+mkdir API UI
+cd API
+
+User Service
+dotnet new webapi -n UserService
+
+Flight Service
+dotnet new webapi -n FlightService
+
+Ticket Service
+dotnet new webapi -n TicketService
+
+API Gateway
+dotnet new webapi -n ApiGateway
+
+Create a .NET Solution File (IMPORTANT)
+dotnet new sln -n FlightManagementSystem
+
+
+Add Projects to Solution (CRITICAL STEP)
+dotnet sln FlightManagementSystem.sln add UserService/UserService.csproj
+dotnet sln FlightManagementSystem.sln add FlightService/FlightService.csproj
+dotnet sln FlightManagementSystem.sln add TicketService/TicketService.csproj
+dotnet sln FlightManagementSystem.sln add ApiGateway/ApiGateway.csproj
+
+
+When u r using Database 1st approach then createdbcontext in ur project using bellow command
+dotnet ef dbcontext scaffold "Host=localhost;Port=5432;Database=userservice_db;Username=postgres;Password=postgres" Npgsql.EntityFrameworkCore.PostgreSQL --output-dir Models --context UserDbContext --data-annotations --force
+
+
+
+Microsoft.EntityFrameworkCore.Design
+Microsoft.EntityFrameworkCore.Tools
+Npgsql.EntityFrameworkCore.PostgreSQL
+Swashbuckle.AspNetCore
+AutoMapper.Extensions.Microsoft.DependencyInjection
